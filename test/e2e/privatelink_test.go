@@ -67,6 +67,12 @@ var _ = Describe("PrivateLink: Connectivity",
 
 			// The kubeconfig in use may reach the API through the backplane,
 			// so the real API hostname comes from the OCM cluster record.
+			// The API hostname comes from the OCM cluster record: the
+			// kubeconfig in use may reach the API through the backplane
+			// (whose host is the proxy endpoint) and OCM does not populate
+			// the console URL for private clusters. The console host is read
+			// from the cluster's console route — the apps domain is not
+			// derivable (HCP uses apps.rosa.<cluster-name>.<domain>).
 			By("Resolving the cluster's API URL from OCM")
 			resp, err := tc.Connection().ClustersMgmt().V1().Clusters().Cluster(cfg.ClusterID).Get().SendContext(ctx)
 			Expect(err).NotTo(HaveOccurred(), "getting cluster from OCM")
